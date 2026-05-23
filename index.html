@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韌性醫療 (TECC) 標準化教學教案 - 17年臨床教學資深護理師設計</title>
+    <style>
+        :root {
+            --primary-color: #1b365d;    /* 深戰術藍 */
+            --secondary-color: #4a607a;  /* 板岩灰藍 */
+            --accent-bg: #e6edf5;       /* 淺藍亮點 */
+            --text-color: #333333;
+            --light-bg: #f7f9fb;
+            --white: #ffffff;
+            --border-color: #bdc3c7;
+            
+            /* TECC 分區色彩 */
+            --hot-zone-bg: #fadbd8;
+            --hot-zone-text: #78281f;
+            --warm-zone-bg: #fcf3cf;
+            --warm-zone-text: #7d6608;
+            --cold-zone-bg: #d4efdf;
+            --cold-zone-text: #145a32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f0f3f6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* 標頭設計 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* 講師資歷資訊區 */
+        .instructor-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background-color: var(--accent-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 12px 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .info-card strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 動態頁籤 Tab 切換 */
+        .tabs {
+            display: flex;
+            background: #eef2f5;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background-color: rgba(74, 96, 122, 0.1);
+        }
+
+        .tab-btn.active {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 表格樣式優化 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        /* 課堂叮嚀區塊 */
+        .instructor-note {
+            background-color: #fff9e6;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .instructor-note h4 {
+            color: #b7950b;
+            margin-bottom: 5px;
+        }
+
+        /* 狀態標籤與分區色彩 */
+        .zone-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .zone-hot { background-color: var(--hot-zone-bg); color: var(--hot-zone-text); }
+        .zone-warm { background-color: var(--warm-zone-bg); color: var(--warm-zone-text); }
+        .zone-cold { background-color: var(--cold-zone-bg); color: var(--cold-zone-text); }
+
+        .time-badge {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            tr {
+                border: 1px solid var(--border-color);
+                margin-bottom: 15px;
+                border-radius: 6px;
+                background: var(--white);
+                padding: 10px;
+            }
+            td {
+                border: none;
+                position: relative;
+                padding-left: 40% !important;
+                text-align: left;
+            }
+            td:before {
+                position: absolute;
+                top: 12px;
+                left: 15px;
+                width: 30%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: bold;
+                color: var(--secondary-color);
+                content: attr(data-label);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 網頁標頭 -->
+    <header>
+        <h1>韌性醫療 (TECC) 標準化教學教案</h1>
+        <p>TECC戰術緊急傷患照護：高壓環境下的臨床決策 (授課時間：45分鐘)</p>
+    </header>
+
+    <!-- 講師與核心目標資訊欄 -->
+    <div class="instructor-info">
+        <div class="info-card">
+            <strong>講師資歷與特色</strong>
+            <p>17年臨床教學資深護理師 (啟發式教學 / 實證護理 / 真實臨床設定)</p>
+        </div>
+        <div class="info-card">
+            <strong>授課對象與先備知識</strong>
+            <p>醫護人員 (具備TECC基本概念與實戰經驗者)</p>
+        </div>
+        <div class="info-card">
+            <strong>核心目標 (KSA)</strong>
+            <p><strong>K:</strong> 精準界定三區轉換點點<br><strong>S:</strong> 極端高壓下執行 MARCH 決策<br><strong>A:</strong> 內化「戰術決定醫療」韌性心態</p>
+        </div>
+    </div>
+
+    <!-- 動態頁籤導覽列 -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'plan')">1. 45分鐘課程大綱</button>
+        <button class="tab-btn" onclick="openTab(event, 'march')">2. MARCH 實戰與分區檢核</button>
+        <button class="tab-btn" onclick="openTab(event, 'supplies')">3. 教具器材與環境配置</button>
+    </div>
+
+    <!-- 頁籤一：課程大綱 -->
+    <div id="plan" class="tab-content active">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 12%;">時間分配</th>
+                    <th style="width: 25%;">教學階段 / 核心項目</th>
+                    <th style="width: 33%;">教學內容與實戰情境流程</th>
+                    <th style="width: 30%;">啟發式提問 / 護理實證要點</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="時間分配" style="text-align: center;"><span class="time-badge">05 分鐘</span></td>
+                    <td data-label="教學階段 / 核心項目"><strong>1. 導入：戰術環境真實挑戰</strong></td>
+                    <td data-label="教學內容與實戰情境流程">以真實高壓案例切入，打破急診室常規思維，強調「戰術決定醫療」核心邏輯。導正傳統照護順序盲點。</td>
+                    <td data-label="啟發式提問 / 護理實證要點"><em>提問：</em>「在急診室生命徵象最重要；但在槍擊或爆炸現場，你的第一考量是什麼？」<br><br><em>實證：</em>良好的醫療在錯誤的時間執行，等同於蓄意謀殺。</td>
+                </tr>
+                <tr>
+                    <td data-label="時間分配" style="text-align: center;"><span class="time-badge">15 分鐘</span></td>
+                    <td data-label="教學階段 / 核心項目"><strong>2. 核心實戰：分區劃分與動態決策</strong></td>
+                    <td data-label="教學內容與實戰情境流程">詳細解析熱區(DTC)、暖區(ITC)、冷區(Evac)的動態轉換點與 MARCH 演算法。強調威脅流動性。</td>
+                    <td data-label="啟發式提問 / 護理實證要點"><em>提問：</em>「若暖區處置到一半，後方再度傳來槍聲，此時區域如何轉換？你的處置順序？」<br><br><em>實證：</em>預防性死亡大出血佔60%、張力性氣胸33%、呼吸道6%。</td>
+                </tr>
+                <tr>
+                    <td data-label="時間分配" style="text-align: center;"><span class="time-badge">15 分鐘</span></td>
+                    <td data-label="教學階段 / 核心項目"><strong>3. 壓力情境模擬演練</strong></td>
+                    <td data-label="教學內容與實戰情境流程">設定「大型購物中心隨機攻擊」高壓模擬：<br><strong>任務1：</strong>閃光環境下快速分區與分類。<br><strong>任務2：</strong>處置中途教官鳴笛代表槍響，30秒內尋找掩體並完成單手止血帶自救。</td>
+                    <td data-label="啟發式提問 / 護理實證要點"><em>提問：</em>「在未知槍手位置下，你如何建立你的微型暖區？」引導學員在高度威脅下做出臨床決策。</td>
+                </tr>
+                <tr>
+                    <td data-label="時間分配" style="text-align: center;"><span class="time-badge">10 分鐘</span></td>
+                    <td data-label="教學階段 / 核心項目"><strong>4. 實證檢討與啟發反饋 (Hot Wash)</strong></td>
+                    <td data-label="教學內容與實戰情境流程">針對演練中的決策遲疑點、技術動作(如止血帶是否夠緊、氣胸減壓時機)進行即時熱回顧與反思。</td>
+                    <td data-label="啟發式提問 / 護理實證要點"><em>提問：</em>「剛剛的混亂中，哪些處置是不完美但正確的？」點出韌性醫療的核心價值。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="instructor-note">
+            <h4>💡 資深護理師叮嚀 (Instructor Notes)</h4>
+            <p>1. <strong>安全第一</strong>：演練前必須嚴格執行安檢，確認所有學員無攜帶實彈或真實利刃。<br>
+               2. <strong>心理韌性</strong>：若學員在高壓環境下出現過度應激（隧道視野），應適時暫停並啟動心理支持機制。<br>
+               3. 學員易流於常規臨床思維，教學過程中須強力導正「威脅安全優先」的觀念。</p>
+        </div>
+    </div>
+
+    <!-- 頁籤二：MARCH 實戰 -->
+    <div id="march" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">TECC 戰術階段</th>
+                    <th style="width: 15%;">MARCH 核心步驟</th>
+                    <th style="width: 25%;">臨床處置 / 技術重點</th>
+                    <th style="width: 20%;">動態防錯關鍵與注意事項</th>
+                    <th style="width: 20%;">具體行為指標 (KSA評分)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="TECC 戰術階段"><span class="zone-tag zone-hot">熱區 (Direct Threat)</span><br><small>處於直接威脅中，醫療受限於戰術</small></td>
+                    <td data-label="MARCH 核心步驟"><strong>M</strong><br>Massive Hemorrhage<br>大出血控制</td>
+                    <td data-label="臨床處置 / 技術重點">1. 僅限使用肢體止血帶。<br>2. 迅速施打於傷口上方「高而緊」(High and Tight) 位置。<br>3. 指導具意識傷患進行自救。</td>
+                    <td data-label="動態防錯關鍵與注意事項">⚠️ 嚴禁在此階段評估呼吸道、翻動患者或進行精細包紮。嚴禁無掩體盲目救援。</td>
+                    <td data-label="具體行為指標 (KSA評分)">1. 能在30秒內正確且緊固地完成單手/雙手止血帶施打。<br>2. 處置時持續利用掩體並保持警覺。</td>
+                </tr>
+                <tr>
+                    <td data-label="TECC 戰術階段"><span class="zone-tag zone-warm">暖區 (Indirect Threat)</span><br><small>具威脅但有掩體，醫療與戰術並重</small></td>
+                    <td data-label="MARCH 核心步驟"><strong>M</strong><br>Massive Hemorrhage<br>大出血複查</td>
+                    <td data-label="臨床處置 / 技術重點">1. 重新評估熱區止血帶效果，必要時加第二根。<br>2. 針對軀幹、交界處(腹股溝、腋下)進行止血紗布填塞(Wound Packing)與加壓包紮。</td>
+                    <td data-label="動態防錯關鍵與注意事項">⚠️ 止血帶切勿因傷患疼痛而自行鬆開。<br>⚠️ 填塞必須確實填滿並持續加壓至少3分鐘。</td>
+                    <td data-label="具體行為指標 (KSA評分)">1. 準確評估遠端脈搏是否消失，以此驗證有效性。<br>2. 確實操作交界處填塞，無鬆脫現象。</td>
+                </tr>
+                <tr>
+                    <td data-label="TECC 戰術階段"><span class="zone-tag zone-warm">暖區 (Indirect Threat)</span></td>
+                    <td data-label="MARCH 核心步驟"><strong>A</strong><br>Airway<br>呼吸道管理</td>
+                    <td data-label="臨床處置 / 技術重點">1. 意識不清者採取復甦姿勢(側臥)。<br>2. 建立鼻咽呼吸道(NPA)或口咽呼吸道。<br>3. 允許清醒傷患選擇最舒服的呼吸姿勢。</td>
+                    <td data-label="動態防錯關鍵與注意事項">⚠️ 避免在此階段耗時進行複雜的氣管插管(Endotracheal Intubation)。</td>
+                    <td data-label="具體行為指標 (KSA評分)">1. 迅速清除口鼻異物，正確置入NPA並固定。<br>2. 維持傷患呼吸道暢通，並持續監測。</td>
+                </tr>
+                <tr>
+                    <td data-label="TECC 戰術階段"><span class="zone-tag zone-warm">暖區 (Indirect Threat)</span></td>
+                    <td data-label="MARCH 核心步驟"><strong>R</strong><br>Respiration<br>呼吸與氣胸處置</td>
+                    <td data-label="臨床處置 / 技術重點">1. 檢查有無開放性胸部創傷，立即使用胸封(Chest Seal)。<br>2. 懷疑張力性氣胸且伴隨進行性呼吸困難時，立即執行針刺減壓(Needle Decompression)。</td>
+                    <td data-label="動態防錯關鍵與注意事項">⚠️ 針刺減壓後需密切觀察是否復發，必要時可能需要再次減壓。注意排氣閥是否阻塞。</td>
+                    <td data-label="具體行為指標 (KSA評分)">1. 精確指出針刺減壓解剖位置(第二肋間鎖骨中線或第五肋間腋前線)。<br>2. 操作動作流暢且能即時緩解症狀。</td>
+                </tr>
+                <tr>
+                    <td data-label="TECC 戰術階段"><span class="zone-tag zone-warm">暖區 (Indirect Threat)</span></td>
+                    <td data-label="MARCH 核心步驟"><strong>C</strong><br>Circulation<br>循環評估</td>
+                    <td data-label="臨床處置 / 技術重點">1. 重新檢查所有止血點。<br>2. 評估橈動脈脈搏與意識狀態。<br>3. 建立靜脈(IV)或骨內(IO)管路。</td>
+                    <td data-label="動態防錯關鍵與注意事項">⚠️ 戰傷建立管路不等於盲目大量輸液，避免破壞已形成的血栓(Pop the clot)。實證：除非意識喪失或橈動脈消失，否則不盲目給予大量液體。</td>
+                    <td data-label="具體行為指標 (KSA評分)">1. 能在受限環境下快速建立輸液管路。<br>2. 遵從低血壓復甦(Hypotensive Resuscitation)原則。</td>
+                </tr>
+                <tr>
+                    <td data-label="TECC 戰術階段"><span class="zone-tag zone-cold">冷區 (Evacuation Care)</span><br><small>威脅解除/準備轉運，醫療全面化</small></td>
+                    <td data-label="MARCH 核心步驟"><strong>H</strong><br>Hypothermia / Head<br>失溫預防 / 頭部損傷</td>
+                    <td data-label="臨床處置 / 技術重點">1. 儘速移除濕冷衣物，使用主動加熱毯或保溫毯覆蓋。<br>2. 評估意識狀態(GCS)及瞳孔。<br>3. 妥善捆紮與固定傷患準備轉運。</td>
+                    <td data-label="動態防錯關鍵與注意事項">⚠️ 失溫是戰傷死亡三聯征(失溫、酸中毒、凝血障礙)的核心，即使在夏天也必須實施預防。</td>
+                    <td data-label="具體行為指標 (KSA評分)">1. 完整包覆傷患，落實保溫措施。<br>2. 完成精確的傷患檢傷分類卡紀錄與交接準備。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 頁籤三：教具器材 -->
+    <div id="supplies" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">器材類別</th>
+                    <th style="width: 25%;">項目名稱</th>
+                    <th style="width: 15%;">建議數量 (20人班)</th>
+                    <th style="width: 40%;">規格與實戰教學用途 / 資深講師叮嚀</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="器材類別"><strong>核心戰術醫療耗材</strong></td>
+                    <td data-label="項目名稱">戰術止血帶 (CAT Gen7 或 SOFTT-W)</td>
+                    <td data-label="建議數量 (20人班)" style="text-align: center;">25 條</td>
+                    <td data-label="規格與實戰教學用途 / 資深講師叮嚀">學員人手一條自救，5條備用。可使用過期但結構完好耗材。<br><strong>護理師叮嚀：</strong>必須讓學員體驗『施打足夠緊度』的疼痛感，才是真實臨床。</td>
+                </tr>
+                <tr>
+                    <td data-label="器材類別"><strong>核心戰術醫療耗材</strong></td>
+                    <td data-label="項目名稱">戰術止血紗布 / 普通捲裝紗布</td>
+                    <td data-label="建議數量 (20人班)" style="text-align: center;">20 捲</td>
+                    <td data-label="規格與實戰教學用途 / 資深講師叮嚀">用於暖區 Wound Packing (傷口填塞) 實作演練。<br><strong>實證要點：</strong>填塞後必須確實定點加壓3-5分鐘。</td>
+                </tr>
+                <tr>
+                    <td data-label="器材類別"><strong>核心戰術醫療耗材</strong></td>
+                    <td data-label="項目名稱">排氣式胸封 (Vented Chest Seal)</td>
+                    <td data-label="建議數量 (20人班)" style="text-align: center;">10 片</td>
+                    <td data-label="規格與實戰教學用途 / 資深講師叮嚀">用於模擬開放性胸部創傷處理，練習貼附與排氣評估。</td>
+                </tr>
+                <tr>
+                    <td data-label="器材類別"><strong>核心戰術醫療耗材</strong></td>
+                    <td data-label="項目名稱">鼻咽管 (NPA) 及潤滑劑</td>
+                    <td data-label="建議數量 (20人班)" style="text-align: center;">10 組</td>
+                    <td data-label="規格與實戰教學用途 / 資深講師叮嚀">用於 MARCH 中 A 階段呼吸道暢通演練。<br><strong>引導重點：</strong>資深醫護常忽略此基礎處置而想直接插管，須強調戰術受限。</td>
+                </tr>
+                <tr>
+                    <td data-label="器材類別"><strong>情境模擬與環境特效</strong></td>
+                    <td data-label="項目名稱">高分貝戰場環境音效檔 / 閃光燈</td>
+                    <td data-label="建議數量 (20人班)" style="text-align: center;">1 套</td>
+                    <td data-label="規格與實戰教學用途 / 資深講師叮嚀">於第3階段壓力模擬時播放（槍聲、爆炸聲），刻意製造應激壓力。<br><strong>教學核心：</strong>評估學員在高壓下的 Tunnel Vision (隧道視野) 狀況。</td>
+                </tr>
+                <tr>
+                    <td data-label="器材類別"><strong>安全防護與管理</strong></td>
+                    <td data-label="項目名稱">訓練用哨子 / 無線電</td>
+                    <td data-label="建議數量 (20人班)" style="text-align: center;">2 個</td>
+                    <td data-label="規格與實戰教學用途 / 資深講師叮嚀">教官鳴笛代表「威脅重返」或「全面停火(Cease Fire)」安全控制。鳴笛時所有醫療動作暫停。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        // 隱藏所有頁籤內容
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        // 將所有按鈕移除 active 樣式
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        // 顯示當前頁籤內容，並將當前按鈕加上 active 樣式
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
